@@ -1,0 +1,434 @@
+import productBar1 from "@/assets/product-bar-1.jpg";
+import productShake1 from "@/assets/product-shake-1.jpg";
+import productSupplement1 from "@/assets/product-supplement-1.jpg";
+
+export interface ProductFormat {
+  name: string;
+  price: number;
+  originalPrice?: number;
+}
+
+export interface Product {
+  id: string;
+  name: string;
+  line: string;
+  category: string;
+  subcategory?: string;
+  price: number;
+  originalPrice?: number;
+  image: string;
+  protein?: number;
+  calories?: number;
+  fiber?: number;
+  description: string;
+  flavors: string[];
+  formats?: ProductFormat[];
+}
+
+export const products: Product[] = [
+  // WILD PROTEIN - Mini & Mini Veganas
+  {
+    id: "wp-mini-1",
+    name: "Wild Protein Mini",
+    line: "Wild Protein",
+    category: "Barras",
+    subcategory: "Mini & Mini Veganas",
+    price: 790,
+    image: productBar1,
+    protein: 10,
+    calories: 90,
+    description: "Mini barra de proteína perfecta para un snack rápido y nutritivo.",
+    flavors: ["Chocolate", "Vainilla", "Frutilla", "Cookies & Cream"],
+    formats: [
+      { name: "Individual", price: 790 },
+      { name: "Pack 5 unidades", price: 3490 },
+      { name: "Caja 24 unidades", price: 20990 },
+    ],
+  },
+  {
+    id: "wp-mini-veg-1",
+    name: "Wild Protein Mini Vegana",
+    line: "Wild Protein",
+    category: "Barras",
+    subcategory: "Mini & Mini Veganas",
+    price: 790,
+    image: productBar1,
+    protein: 10,
+    calories: 85,
+    description: "Mini barra vegana con proteína de origen vegetal.",
+    flavors: ["Chocolate Almendras", "Maní", "Coco"],
+    formats: [
+      { name: "Individual", price: 790 },
+      { name: "Pack 5 unidades", price: 3490 },
+      { name: "Caja 24 unidades", price: 20990 },
+    ],
+  },
+  // WILD PROTEIN - Munch
+  {
+    id: "wp-munch-1",
+    name: "Wild Protein Munch",
+    line: "Wild Protein",
+    category: "Barras",
+    subcategory: "Munch",
+    price: 1490,
+    image: productBar1,
+    protein: 15,
+    calories: 150,
+    description: "Barra crujiente con alto contenido proteico y textura irresistible.",
+    flavors: ["Chocolate Maní", "Caramelo", "Cookies & Cream", "Brownie"],
+    formats: [
+      { name: "Individual", price: 1490 },
+      { name: "Pack 4 unidades", price: 4990 },
+      { name: "Caja 16 unidades", price: 18490 },
+      { name: "Caja 48 unidades", price: 55490 },
+    ],
+  },
+  // WILD PROTEIN - Tradicionales & Veganas
+  {
+    id: "wp-trad-1",
+    name: "Wild Protein Tradicional",
+    line: "Wild Protein",
+    category: "Barras",
+    subcategory: "Tradicionales & Veganas",
+    price: 1990,
+    image: productBar1,
+    protein: 20,
+    calories: 200,
+    fiber: 5,
+    description: "Barra de proteína clásica con 20g de proteína de alta calidad.",
+    flavors: ["Chocolate Intenso", "Vainilla", "Frutilla", "Cookies & Cream", "Brownie", "Caramelo"],
+    formats: [
+      { name: "Individual", price: 1990 },
+      { name: "Pack 5 unidades", price: 6590 },
+      { name: "Caja 16 unidades", price: 19990 },
+      { name: "Caja 48 unidades", price: 58990 },
+    ],
+  },
+  {
+    id: "wp-veg-1",
+    name: "Wild Protein Vegana",
+    line: "Wild Protein",
+    category: "Barras",
+    subcategory: "Tradicionales & Veganas",
+    price: 1990,
+    image: productBar1,
+    protein: 18,
+    calories: 190,
+    fiber: 6,
+    description: "Barra vegana con proteína de origen vegetal y delicioso sabor.",
+    flavors: ["Chocolate Almendras", "Maní Caramelo", "Coco", "Berries"],
+    formats: [
+      { name: "Individual", price: 1990 },
+      { name: "Pack 5 unidades", price: 6590 },
+      { name: "Caja 16 unidades", price: 19990 },
+      { name: "Caja 48 unidades", price: 58990 },
+    ],
+  },
+  // WILD PROTEIN PRO
+  {
+    id: "wp-pro-1",
+    name: "Wild Protein Pro",
+    line: "Wild Protein Pro",
+    category: "Barras",
+    subcategory: "Pro",
+    price: 2590,
+    image: productBar1,
+    protein: 30,
+    calories: 280,
+    fiber: 8,
+    description: "Barra profesional con 30g de proteína para atletas de alto rendimiento.",
+    flavors: ["Doble Chocolate", "Caramelo Salado", "Cookies & Cream", "Chocolate Maní"],
+    formats: [
+      { name: "Individual", price: 2590 },
+      { name: "Pack 4 unidades", price: 7990 },
+      { name: "Pack 10 unidades", price: 18990 },
+    ],
+  },
+  // WILD CRUNCH - Cereales
+  {
+    id: "wc-cereal-1",
+    name: "Wild Crunch Cereal",
+    line: "Wild Crunch",
+    category: "Cereales",
+    subcategory: "Cereales",
+    price: 5290,
+    image: productSupplement1,
+    protein: 12,
+    calories: 380,
+    fiber: 8,
+    description: "Cereal proteico crujiente perfecto para tu desayuno.",
+    flavors: ["Chocolate", "Vainilla Canela", "Frutas del Bosque", "Miel Almendras"],
+    formats: [
+      { name: "Unidad", price: 5290 },
+      { name: "Pack x3", price: 15870 },
+    ],
+  },
+  // WILD CRUNCH - Granolas
+  {
+    id: "wc-granola-1",
+    name: "Wild Crunch Granola",
+    line: "Wild Crunch",
+    category: "Cereales",
+    subcategory: "Granolas",
+    price: 5490,
+    image: productSupplement1,
+    protein: 15,
+    calories: 420,
+    fiber: 10,
+    description: "Granola proteica con clusters crujientes y frutos secos.",
+    flavors: ["Chocolate Coco", "Frutos Rojos", "Tropical", "Manzana Canela"],
+    formats: [
+      { name: "Unidad", price: 5490 },
+      { name: "Pack x3", price: 16470 },
+    ],
+  },
+  // WILD SHAKE - Bebestibles (Ready to Drink)
+  {
+    id: "ws-rtd-1",
+    name: "Wild Shake Ready to Drink",
+    line: "Wild Shake",
+    category: "Shakes",
+    subcategory: "Bebestibles",
+    price: 1990,
+    image: productShake1,
+    protein: 25,
+    calories: 180,
+    description: "Shake proteico listo para tomar, perfecto para después del entreno.",
+    flavors: ["Chocolate", "Vainilla", "Frutilla", "Cookies & Cream"],
+    formats: [
+      { name: "Unidad", price: 1990 },
+      { name: "Pack 12 unidades", price: 21990 },
+    ],
+  },
+  // WILD SHAKE - Polvos
+  {
+    id: "ws-polvo-350",
+    name: "Wild Shake Polvo 350g",
+    line: "Wild Shake",
+    category: "Shakes",
+    subcategory: "Polvos",
+    price: 10990,
+    image: productSupplement1,
+    protein: 25,
+    calories: 120,
+    description: "Proteína en polvo de alta calidad para preparar tu shake.",
+    flavors: ["Chocolate", "Vainilla", "Frutilla", "Plátano"],
+    formats: [
+      { name: "350 g", price: 10990 },
+      { name: "1 kg", price: 24990 },
+    ],
+  },
+  // WILD COFFEE
+  {
+    id: "wcof-1",
+    name: "Wild Coffee",
+    line: "Wild Coffee",
+    category: "Bebidas",
+    subcategory: "Bebestibles",
+    price: 1990,
+    image: productShake1,
+    protein: 15,
+    calories: 120,
+    description: "Café proteico listo para tomar con energía y proteína.",
+    flavors: ["Cappuccino", "Mocha", "Latte", "Caramel Macchiato"],
+    formats: [
+      { name: "Unidad", price: 1990 },
+      { name: "Pack 12 unidades", price: 21990 },
+    ],
+  },
+  // WILD SOUL - Barras de Frutos Secos
+  {
+    id: "wsoul-bar-1",
+    name: "Wild Soul Barra Frutos Secos",
+    line: "Wild Soul",
+    category: "Snacks",
+    subcategory: "Barras de Frutos Secos",
+    price: 1000,
+    image: productBar1,
+    protein: 8,
+    calories: 180,
+    fiber: 4,
+    description: "Barra natural de frutos secos con proteína vegetal.",
+    flavors: ["Almendras Chocolate", "Mix Nueces", "Maní Miel", "Coco Almendras", "Arándanos"],
+    formats: [
+      { name: "Unidad", price: 1000 },
+      { name: "Pack 5 unidades", price: 4990 },
+      { name: "Caja 16 unidades", price: 13990 },
+      { name: "Caja 30 unidades", price: 20460 },
+      { name: "Caja 90 unidades", price: 61380 },
+    ],
+  },
+  // WILD SOUL - Suplementos - Proteína Whey
+  {
+    id: "wsoul-whey-sachet",
+    name: "Wild Soul Whey Protein Sachets",
+    line: "Wild Soul",
+    category: "Suplementos",
+    subcategory: "Proteína Whey",
+    price: 13990,
+    image: productSupplement1,
+    protein: 25,
+    calories: 130,
+    description: "Sachets individuales de proteína whey premium.",
+    flavors: ["Chocolate", "Vainilla", "Frutilla"],
+    formats: [
+      { name: "Pack 6 sachets", price: 13990 },
+      { name: "Tarro 654g", price: 28990 },
+      { name: "Tarro 1,87kg", price: 54990 },
+    ],
+  },
+  // WILD SOUL - Suplementos - Creatina
+  {
+    id: "wsoul-creatina-1",
+    name: "Wild Soul Creatina",
+    line: "Wild Soul",
+    category: "Suplementos",
+    subcategory: "Creatina",
+    price: 16490,
+    image: productSupplement1,
+    description: "Creatina monohidratada de alta pureza para máximo rendimiento.",
+    flavors: ["Sin Sabor", "Limón", "Frutas Tropicales"],
+    formats: [
+      { name: "250 g", price: 16490 },
+      { name: "500 g", price: 27990 },
+    ],
+  },
+  // WILD SOUL - Pack Combinado
+  {
+    id: "wsoul-pack-combo",
+    name: "Wild Soul Pack Creatina + Whey",
+    line: "Wild Soul",
+    category: "Suplementos",
+    subcategory: "Pack Combinado",
+    price: 56980,
+    image: productSupplement1,
+    protein: 25,
+    description: "Combo perfecto: Creatina 500g + Whey Protein 654g.",
+    flavors: ["Chocolate", "Vainilla"],
+    formats: [
+      { name: "Creatina 500g + Whey 654g", price: 56980 },
+    ],
+  },
+  // WILD COOKIES
+  {
+    id: "wcookies-1",
+    name: "Wild Cookies",
+    line: "Wild Cookies",
+    category: "Snacks",
+    subcategory: "Galletas Proteicas",
+    price: 1900,
+    image: productBar1,
+    protein: 16,
+    calories: 220,
+    description: "Galletas proteicas con textura suave y sabor irresistible.",
+    flavors: ["Chips de Chocolate", "Doble Chocolate", "Mantequilla de Maní", "Avena Pasas"],
+    formats: [
+      { name: "Unidad", price: 1900 },
+      { name: "Pack 10 unidades", price: 17990 },
+    ],
+  },
+  // WILD FIT
+  {
+    id: "wfit-1",
+    name: "Wild Fit Barra",
+    line: "Wild Fit",
+    category: "Barras",
+    subcategory: "Barras Fitness",
+    price: 1290,
+    image: productBar1,
+    protein: 12,
+    calories: 140,
+    fiber: 6,
+    description: "Barra fitness baja en calorías con alto contenido de fibra.",
+    flavors: ["Chocolate", "Yogurt Berries", "Limón", "Coco", "Manzana Canela"],
+    formats: [
+      { name: "Unidad", price: 1290 },
+      { name: "Pack 5 unidades", price: 5990 },
+      { name: "Caja 16 unidades", price: 16490 },
+      { name: "Caja 48 unidades", price: 49470 },
+    ],
+  },
+];
+
+export const productLines = [
+  "Wild Protein",
+  "Wild Protein Pro",
+  "Wild Crunch",
+  "Wild Shake",
+  "Wild Coffee",
+  "Wild Soul",
+  "Wild Cookies",
+  "Wild Fit",
+];
+
+export const categories = [
+  "Barras",
+  "Cereales",
+  "Shakes",
+  "Bebidas",
+  "Snacks",
+  "Suplementos",
+];
+
+export const subcategories = [
+  "Mini & Mini Veganas",
+  "Munch",
+  "Tradicionales & Veganas",
+  "Pro",
+  "Cereales",
+  "Granolas",
+  "Bebestibles",
+  "Polvos",
+  "Barras de Frutos Secos",
+  "Proteína Whey",
+  "Creatina",
+  "Pack Combinado",
+  "Galletas Proteicas",
+  "Barras Fitness",
+];
+
+// Catalog structure for organized display
+export interface CatalogSection {
+  line: string;
+  description: string;
+  subcategories: {
+    name: string;
+    products: Product[];
+  }[];
+}
+
+export const getCatalogSections = (): CatalogSection[] => {
+  const sections: CatalogSection[] = [];
+
+  productLines.forEach((line) => {
+    const lineProducts = products.filter((p) => p.line === line);
+    if (lineProducts.length === 0) return;
+
+    const subcats = [...new Set(lineProducts.map((p) => p.subcategory || "General"))];
+    
+    sections.push({
+      line,
+      description: getLineDescription(line),
+      subcategories: subcats.map((subcat) => ({
+        name: subcat,
+        products: lineProducts.filter((p) => (p.subcategory || "General") === subcat),
+      })),
+    });
+  });
+
+  return sections;
+};
+
+function getLineDescription(line: string): string {
+  const descriptions: Record<string, string> = {
+    "Wild Protein": "Barras de proteína para cada momento del día",
+    "Wild Protein Pro": "Nutrición profesional para atletas de alto rendimiento",
+    "Wild Crunch": "Cereales y granolas proteicas para un desayuno potente",
+    "Wild Shake": "Shakes proteicos listos y en polvo",
+    "Wild Coffee": "Café con proteína para energía y nutrición",
+    "Wild Soul": "Snacks naturales y suplementos premium",
+    "Wild Cookies": "Galletas proteicas irresistibles",
+    "Wild Fit": "Barras fitness bajas en calorías",
+  };
+  return descriptions[line] || "";
+}

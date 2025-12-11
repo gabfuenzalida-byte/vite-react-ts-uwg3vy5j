@@ -1,0 +1,169 @@
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
+import { Target, Users, Award, Zap } from "lucide-react";
+
+import heroBanner1 from "@/assets/hero-banner-1.jpg";
+import athlete1 from "@/assets/athlete-1.jpg";
+
+const values = [
+  {
+    icon: Target,
+    title: "Rendimiento",
+    description: "Productos diseñados para maximizar tu potencial atlético.",
+  },
+  {
+    icon: Users,
+    title: "Comunidad",
+    description: "Más de 50,000 atletas confían en Wild Food.",
+  },
+  {
+    icon: Award,
+    title: "Calidad",
+    description: "Ingredientes premium certificados internacionalmente.",
+  },
+  {
+    icon: Zap,
+    title: "Innovación",
+    description: "Fórmulas desarrolladas con la última ciencia deportiva.",
+  },
+];
+
+const Nosotros = () => {
+  return (
+    <div className="min-h-screen bg-background">
+      <Header />
+
+      <main className="pt-[120px]">
+        {/* Hero */}
+        <section className="relative h-[60vh] overflow-hidden">
+          <img
+            src={heroBanner1}
+            alt="Wild Food Team"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-foreground/90 via-foreground/70 to-transparent" />
+          <div className="absolute inset-0 container flex items-center">
+            <div className="max-w-2xl">
+              <span className="inline-block bg-primary text-primary-foreground px-4 py-1 text-sm font-bold uppercase tracking-wider transform -skew-x-6 mb-4">
+                Nuestra Historia
+              </span>
+              <h1 className="font-heading text-5xl md:text-7xl text-background tracking-wider mb-6">
+                SOMOS WILD FOOD
+              </h1>
+              <p className="text-background/80 text-lg">
+                Nacimos para revolucionar la nutrición deportiva en Latinoamérica.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Mission */}
+        <section className="py-20 bg-background">
+          <div className="container">
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              <div>
+                <span className="inline-block bg-secondary text-secondary-foreground px-4 py-1 text-sm font-bold uppercase tracking-wider transform -skew-x-6 mb-4">
+                  Nuestra Misión
+                </span>
+                <h2 className="section-title mb-6">IMPULSAMOS TU MEJOR VERSIÓN</h2>
+                <p className="text-muted-foreground text-lg mb-6">
+                  En Wild Food creemos que cada atleta merece nutrición de calidad premium 
+                  sin comprometer el sabor. Desde 2018, hemos trabajado para desarrollar 
+                  productos que combinan ciencia nutricional avanzada con sabores increíbles.
+                </p>
+                <p className="text-muted-foreground text-lg mb-8">
+                  Nuestro equipo de nutricionistas y atletas profesionales trabajan juntos 
+                  para crear fórmulas que realmente funcionan, probadas en condiciones reales 
+                  de entrenamiento.
+                </p>
+                <Link to="/productos">
+                  <Button variant="wild" size="lg">
+                    Ver Productos
+                  </Button>
+                </Link>
+              </div>
+              <div className="relative">
+                <img
+                  src={athlete1}
+                  alt="Atleta Wild Food"
+                  className="w-full aspect-square object-cover"
+                />
+                <div className="absolute -bottom-6 -left-6 w-48 h-48 bg-primary/20 -z-10" />
+                <div className="absolute -top-6 -right-6 w-32 h-32 bg-secondary/20 -z-10" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Values */}
+        <section className="py-20 bg-muted">
+          <div className="container">
+            <div className="text-center mb-12">
+              <span className="inline-block bg-primary text-primary-foreground px-4 py-1 text-sm font-bold uppercase tracking-wider transform -skew-x-6 mb-4">
+                Lo Que Nos Define
+              </span>
+              <h2 className="section-title">NUESTROS VALORES</h2>
+            </div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+              {values.map((value) => (
+                <div key={value.title} className="card-wild p-8 text-center">
+                  <div className="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <value.icon className="w-8 h-8 text-primary" />
+                  </div>
+                  <h3 className="font-heading text-2xl tracking-wider mb-3">{value.title}</h3>
+                  <p className="text-muted-foreground">{value.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Stats */}
+        <section className="py-16 bg-gradient-to-r from-primary to-secondary">
+          <div className="container">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+              <div>
+                <span className="font-heading text-5xl md:text-6xl text-primary-foreground">2018</span>
+                <p className="text-primary-foreground/80 mt-2 uppercase tracking-wider">Fundación</p>
+              </div>
+              <div>
+                <span className="font-heading text-5xl md:text-6xl text-primary-foreground">50K+</span>
+                <p className="text-primary-foreground/80 mt-2 uppercase tracking-wider">Clientes</p>
+              </div>
+              <div>
+                <span className="font-heading text-5xl md:text-6xl text-primary-foreground">100+</span>
+                <p className="text-primary-foreground/80 mt-2 uppercase tracking-wider">Productos</p>
+              </div>
+              <div>
+                <span className="font-heading text-5xl md:text-6xl text-primary-foreground">15</span>
+                <p className="text-primary-foreground/80 mt-2 uppercase tracking-wider">Países</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Team CTA */}
+        <section className="py-20 bg-background">
+          <div className="container text-center">
+            <h2 className="section-title mb-6">¿QUIERES SER PARTE DEL TEAM?</h2>
+            <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-8">
+              Estamos siempre buscando talento apasionado por el fitness y la nutrición.
+              Únete a nuestra misión de transformar la industria.
+            </p>
+            <Link to="/contacto">
+              <Button variant="wild" size="lg">
+                Ver Oportunidades
+              </Button>
+            </Link>
+          </div>
+        </section>
+      </main>
+
+      <Footer />
+    </div>
+  );
+};
+
+export default Nosotros;

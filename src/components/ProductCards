@@ -1,0 +1,88 @@
+import { Link } from "react-router-dom";
+import { ShoppingCart, Heart } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+interface ProductCardProps {
+  id: string;
+  name: string;
+  line: string;
+  price: number;
+  originalPrice?: number;
+  image: string;
+  protein?: number;
+  calories?: number;
+}
+
+const ProductCard = ({ id, name, line, price, originalPrice, image, protein, calories }: ProductCardProps) => {
+  const discount = originalPrice ? Math.round((1 - price / originalPrice) * 100) : 0;
+
+  return (
+    <div className="card-wild group">
+      {/* Image container */}
+      <div className="relative aspect-square overflow-hidden bg-muted">
+        <img
+          src={image}
+          alt={name}
+          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+        />
+        
+        {/* Discount badge */}
+        {discount > 0 && (
+          <span className="absolute top-4 left-4 bg-accent text-accent-foreground px-3 py-1 text-sm font-bold transform -skew-x-6">
+            -{discount}%
+          </span>
+        )}
+
+        {/* Quick actions */}
+        <div className="absolute top-4 right-4 flex flex-col gap-2 opacity-0 translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
+          <button 
+            className="w-10 h-10 bg-background rounded-full flex items-center justify-center shadow-lg hover:bg-primary hover:text-primary-foreground transition-colors"
+            aria-label="Agregar a favoritos"
+          >
+            <Heart className="w-5 h-5" />
+          </button>
+        </div>
+
+        {/* Add to cart overlay */}
+        <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-foreground/90 to-transparent opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+          <Button variant="wild" className="w-full">
+            <ShoppingCart className="w-4 h-4 mr-2" />
+            Agregar
+          </Button>
+        </div>
+      </div>
+
+      {/* Content */}
+      <div className="p-4">
+        <span className="text-xs font-bold uppercase tracking-wider text-primary">{line}</span>
+        <Link to={`/producto/${id}`}>
+          <h3 className="font-bold text-lg mt-1 mb-2 hover:text-primary transition-colors line-clamp-2">
+            {name}
+          </h3>
+        </Link>
+
+        {/* Nutrition info */}
+        {(protein || calories) && (
+          <div className="flex gap-4 text-xs text-muted-foreground mb-3">
+            {protein && <span>{protein}g proteína</span>}
+            {calories && <span>{calories} kcal</span>}
+          </div>
+        )}
+
+        {/* Price */}
+        <div className="flex items-center gap-3">
+          <span className="text-xl font-bold text-primary">
+            ${price.toLocaleString()}
+          </span>
+          {originalPrice && (
+            <span className="text-sm text-muted-foreground line-through">
+              ${originalPrice.toLocaleString()}
+            </span>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default ProductCard;

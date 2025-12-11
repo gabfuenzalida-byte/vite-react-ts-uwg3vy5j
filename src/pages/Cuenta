@@ -1,0 +1,235 @@
+import { useState } from "react";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Mail, Phone, MapPin, Clock, Truck, HelpCircle, Briefcase } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
+
+const contactInfo = [
+  {
+    icon: Mail,
+    title: "Email",
+    info: "info@wildfood.com",
+    description: "Respuesta en 24 horas",
+  },
+  {
+    icon: Phone,
+    title: "Teléfono",
+    info: "+56 9 1234 5678",
+    description: "Lun - Vie: 9:00 - 18:00",
+  },
+  {
+    icon: MapPin,
+    title: "Dirección",
+    info: "Santiago, Chile",
+    description: "Casa matriz",
+  },
+];
+
+const faqs = [
+  {
+    icon: Truck,
+    title: "Envíos",
+    description: "Envío gratis en pedidos sobre $50.000. Entrega en 24-48 horas en Santiago.",
+  },
+  {
+    icon: HelpCircle,
+    title: "Soporte",
+    description: "¿Tienes dudas sobre productos? Escríbenos y te ayudamos a elegir.",
+  },
+  {
+    icon: Briefcase,
+    title: "Trabaja con Nosotros",
+    description: "¿Quieres ser parte del equipo Wild? Envíanos tu CV.",
+  },
+];
+
+const Contacto = () => {
+  const { toast } = useToast();
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    toast({
+      title: "Mensaje enviado",
+      description: "Te responderemos en las próximas 24 horas.",
+    });
+    setFormData({ name: "", email: "", subject: "", message: "" });
+  };
+
+  return (
+    <div className="min-h-screen bg-background">
+      <Header />
+
+      <main className="pt-[120px]">
+        {/* Hero */}
+        <section className="bg-gradient-to-r from-primary to-secondary py-16">
+          <div className="container text-center">
+            <h1 className="font-heading text-5xl md:text-7xl text-primary-foreground tracking-wider mb-4">
+              CONTACTO
+            </h1>
+            <p className="text-primary-foreground/80 text-lg max-w-2xl mx-auto">
+              ¿Tienes preguntas? Estamos aquí para ayudarte
+            </p>
+          </div>
+        </section>
+
+        {/* Contact Info */}
+        <section className="py-12 bg-muted">
+          <div className="container">
+            <div className="grid md:grid-cols-3 gap-6">
+              {contactInfo.map((item) => (
+                <div key={item.title} className="flex items-center gap-4 p-6 bg-card">
+                  <div className="w-14 h-14 bg-primary/20 rounded-full flex items-center justify-center flex-shrink-0">
+                    <item.icon className="w-6 h-6 text-primary" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold">{item.title}</h3>
+                    <p className="text-foreground font-medium">{item.info}</p>
+                    <p className="text-sm text-muted-foreground">{item.description}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Contact Form & Info */}
+        <section className="py-20">
+          <div className="container">
+            <div className="grid lg:grid-cols-2 gap-12">
+              {/* Form */}
+              <div>
+                <span className="inline-block bg-primary text-primary-foreground px-4 py-1 text-sm font-bold uppercase tracking-wider transform -skew-x-6 mb-4">
+                  Escríbenos
+                </span>
+                <h2 className="section-title mb-8">ENVÍANOS UN MENSAJE</h2>
+                
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    <div>
+                      <label htmlFor="name" className="block text-sm font-bold mb-2">
+                        Nombre
+                      </label>
+                      <Input
+                        id="name"
+                        value={formData.name}
+                        onChange={(e) =>
+                          setFormData({ ...formData, name: e.target.value })
+                        }
+                        required
+                        className="bg-muted border-border"
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="email" className="block text-sm font-bold mb-2">
+                        Email
+                      </label>
+                      <Input
+                        id="email"
+                        type="email"
+                        value={formData.email}
+                        onChange={(e) =>
+                          setFormData({ ...formData, email: e.target.value })
+                        }
+                        required
+                        className="bg-muted border-border"
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label htmlFor="subject" className="block text-sm font-bold mb-2">
+                      Asunto
+                    </label>
+                    <Input
+                      id="subject"
+                      value={formData.subject}
+                      onChange={(e) =>
+                        setFormData({ ...formData, subject: e.target.value })
+                      }
+                      required
+                      className="bg-muted border-border"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="message" className="block text-sm font-bold mb-2">
+                      Mensaje
+                    </label>
+                    <Textarea
+                      id="message"
+                      rows={6}
+                      value={formData.message}
+                      onChange={(e) =>
+                        setFormData({ ...formData, message: e.target.value })
+                      }
+                      required
+                      className="bg-muted border-border"
+                    />
+                  </div>
+                  <Button variant="wild" size="lg" type="submit">
+                    Enviar Mensaje
+                  </Button>
+                </form>
+              </div>
+
+              {/* Quick Help */}
+              <div>
+                <span className="inline-block bg-secondary text-secondary-foreground px-4 py-1 text-sm font-bold uppercase tracking-wider transform -skew-x-6 mb-4">
+                  Ayuda Rápida
+                </span>
+                <h2 className="section-title mb-8">¿CÓMO PODEMOS AYUDARTE?</h2>
+                
+                <div className="space-y-6">
+                  {faqs.map((faq) => (
+                    <div key={faq.title} className="card-wild p-6 flex gap-4">
+                      <div className="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center flex-shrink-0">
+                        <faq.icon className="w-6 h-6 text-primary" />
+                      </div>
+                      <div>
+                        <h3 className="font-bold text-lg mb-1">{faq.title}</h3>
+                        <p className="text-muted-foreground">{faq.description}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Hours */}
+                <div className="mt-8 p-6 bg-muted">
+                  <div className="flex items-center gap-3 mb-4">
+                    <Clock className="w-5 h-5 text-primary" />
+                    <h3 className="font-bold">Horario de Atención</h3>
+                  </div>
+                  <ul className="space-y-2 text-muted-foreground">
+                    <li className="flex justify-between">
+                      <span>Lunes - Viernes</span>
+                      <span>9:00 - 18:00</span>
+                    </li>
+                    <li className="flex justify-between">
+                      <span>Sábado</span>
+                      <span>10:00 - 14:00</span>
+                    </li>
+                    <li className="flex justify-between">
+                      <span>Domingo</span>
+                      <span>Cerrado</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <Footer />
+    </div>
+  );
+};
+
+export default Contacto;

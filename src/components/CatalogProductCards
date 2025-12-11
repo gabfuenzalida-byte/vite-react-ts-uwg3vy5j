@@ -1,0 +1,80 @@
+import { Link } from "react-router-dom";
+import { ShoppingCart } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Product } from "@/data/products";
+
+interface CatalogProductCardProps {
+  product: Product;
+}
+
+const CatalogProductCard = ({ product }: CatalogProductCardProps) => {
+  return (
+    <div className="card-wild group h-full flex flex-col">
+      {/* Image */}
+      <div className="relative aspect-square overflow-hidden bg-muted">
+        <img
+          src={product.image}
+          alt={product.name}
+          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+      </div>
+
+      {/* Content */}
+      <div className="p-4 flex-1 flex flex-col">
+        <span className="text-xs font-bold uppercase tracking-wider text-primary mb-1">
+          {product.subcategory || product.category}
+        </span>
+        <Link to={`/producto/${product.id}`}>
+          <h3 className="font-bold text-base mb-2 hover:text-primary transition-colors line-clamp-2">
+            {product.name}
+          </h3>
+        </Link>
+
+        <p className="text-sm text-muted-foreground mb-3 line-clamp-2">
+          {product.description}
+        </p>
+
+        {/* Flavors */}
+        {product.flavors.length > 0 && (
+          <div className="mb-3">
+            <span className="text-xs font-semibold text-foreground/70">Sabores: </span>
+            <span className="text-xs text-muted-foreground">
+              {product.flavors.slice(0, 3).join(", ")}
+              {product.flavors.length > 3 && ` +${product.flavors.length - 3} más`}
+            </span>
+          </div>
+        )}
+
+        {/* Formats & Prices */}
+        {product.formats && product.formats.length > 0 && (
+          <div className="mt-auto space-y-1.5 border-t border-border pt-3">
+            <span className="text-xs font-semibold text-foreground/70 block mb-2">Formatos:</span>
+            {product.formats.map((format, idx) => (
+              <div key={idx} className="flex items-center justify-between text-sm">
+                <span className="text-muted-foreground">{format.name}</span>
+                <span className="font-bold text-primary">${format.price.toLocaleString()}</span>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Single price fallback */}
+        {(!product.formats || product.formats.length === 0) && (
+          <div className="mt-auto pt-3 border-t border-border">
+            <span className="text-xl font-bold text-primary">
+              ${product.price.toLocaleString()}
+            </span>
+          </div>
+        )}
+
+        {/* Add to cart */}
+        <Button variant="wild" className="w-full mt-4" size="sm">
+          <ShoppingCart className="w-4 h-4 mr-2" />
+          Agregar
+        </Button>
+      </div>
+    </div>
+  );
+};
+
+export default CatalogProductCard;

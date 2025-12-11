@@ -1,0 +1,42 @@
+import { productLines } from "@/data/products";
+
+interface CategoryNavProps {
+  activeCategory: string | null;
+  onCategoryChange: (category: string | null) => void;
+}
+
+const CategoryNav = ({ activeCategory, onCategoryChange }: CategoryNavProps) => {
+  return (
+    <nav className="bg-card border-b border-border sticky top-[120px] z-40">
+      <div className="container">
+        <div className="flex items-center gap-1 overflow-x-auto scrollbar-hide py-3">
+          <button
+            onClick={() => onCategoryChange(null)}
+            className={`px-4 py-2 text-sm font-bold whitespace-nowrap transition-all rounded-sm ${
+              activeCategory === null
+                ? "bg-primary text-primary-foreground"
+                : "text-muted-foreground hover:text-foreground hover:bg-muted"
+            }`}
+          >
+            Todos
+          </button>
+          {productLines.map((line) => (
+            <button
+              key={line}
+              onClick={() => onCategoryChange(line)}
+              className={`px-4 py-2 text-sm font-bold whitespace-nowrap transition-all rounded-sm ${
+                activeCategory === line
+                  ? "bg-primary text-primary-foreground"
+                  : "text-muted-foreground hover:text-foreground hover:bg-muted"
+              }`}
+            >
+              {line.replace("Wild ", "")}
+            </button>
+          ))}
+        </div>
+      </div>
+    </nav>
+  );
+};
+
+export default CategoryNav;

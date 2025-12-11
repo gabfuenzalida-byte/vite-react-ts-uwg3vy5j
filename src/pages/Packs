@@ -1,0 +1,228 @@
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
+import { Package, Tag, Percent } from "lucide-react";
+
+import productBar1 from "@/assets/product-bar-1.jpg";
+import productShake1 from "@/assets/product-shake-1.jpg";
+import productSupplement1 from "@/assets/product-supplement-1.jpg";
+
+const packs = [
+  {
+    id: "pack-1",
+    name: "Pack Iniciación Wild",
+    description:
+      "El pack perfecto para comenzar tu camino fitness. Incluye barras, shake y proteína básica.",
+    items: ["6x Wild Protein Bar", "2x Wild Shake", "1x Wild Fit Whey 500g"],
+    originalPrice: 45990,
+    price: 35990,
+    image: productBar1,
+    savings: 10000,
+  },
+  {
+    id: "pack-2",
+    name: "Pack Rendimiento Pro",
+    description:
+      "Para atletas serios que buscan maximizar su rendimiento y recuperación.",
+    items: ["12x Wild Protein Pro Bar", "1x Wild Fit Whey 1kg", "1x Wild Soul Pre-Workout", "1x Wild Core BCAA"],
+    originalPrice: 89990,
+    price: 69990,
+    image: productSupplement1,
+    savings: 20000,
+  },
+  {
+    id: "pack-3",
+    name: "Pack Oficina Wild",
+    description:
+      "Snacks proteicos perfectos para mantener tu energía durante el día de trabajo.",
+    items: ["12x Wild Crunch Mix", "6x Wild Cookies", "6x Wild Coffee Energy"],
+    originalPrice: 35990,
+    price: 27990,
+    image: productShake1,
+    savings: 8000,
+  },
+];
+
+const displays = [
+  {
+    id: "display-1",
+    name: "Display Wild Protein x24",
+    description: "24 barras de proteína en display para gimnasios y tiendas.",
+    units: 24,
+    pricePerUnit: 2490,
+    totalPrice: 59760,
+    image: productBar1,
+  },
+  {
+    id: "display-2",
+    name: "Display Wild Shake x12",
+    description: "12 shakes proteicos listos para venta al público.",
+    units: 12,
+    pricePerUnit: 4490,
+    totalPrice: 53880,
+    image: productShake1,
+  },
+  {
+    id: "display-3",
+    name: "Display Wild Crunch x36",
+    description: "36 snacks crujientes en formato exhibidor.",
+    units: 36,
+    pricePerUnit: 1790,
+    totalPrice: 64440,
+    image: productBar1,
+  },
+];
+
+const Packs = () => {
+  return (
+    <div className="min-h-screen bg-background">
+      <Header />
+
+      <main className="pt-[120px]">
+        {/* Hero */}
+        <section className="bg-gradient-to-r from-primary to-secondary py-16">
+          <div className="container text-center">
+            <h1 className="font-heading text-5xl md:text-7xl text-primary-foreground tracking-wider mb-4">
+              PACKS Y DISPLAYS
+            </h1>
+            <p className="text-primary-foreground/80 text-lg max-w-2xl mx-auto">
+              Ahorra comprando en conjunto o abastece tu negocio
+            </p>
+          </div>
+        </section>
+
+        {/* Packs Section */}
+        <section className="py-20 bg-background">
+          <div className="container">
+            <div className="text-center mb-12">
+              <span className="inline-block bg-accent text-accent-foreground px-4 py-1 text-sm font-bold uppercase tracking-wider transform -skew-x-6 mb-4">
+                <Percent className="inline w-4 h-4 mr-1" />
+                Ofertas Especiales
+              </span>
+              <h2 className="section-title">PACKS CON DESCUENTO</h2>
+            </div>
+
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {packs.map((pack) => (
+                <div key={pack.id} className="card-wild group">
+                  <div className="relative aspect-square overflow-hidden bg-muted">
+                    <img
+                      src={pack.image}
+                      alt={pack.name}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    />
+                    <span className="absolute top-4 left-4 bg-accent text-accent-foreground px-3 py-1 text-sm font-bold transform -skew-x-6">
+                      AHORRA ${pack.savings.toLocaleString()}
+                    </span>
+                  </div>
+                  <div className="p-6">
+                    <h3 className="font-heading text-2xl tracking-wider mb-2">{pack.name}</h3>
+                    <p className="text-muted-foreground text-sm mb-4">{pack.description}</p>
+                    
+                    <div className="mb-4 p-4 bg-muted rounded">
+                      <h4 className="font-bold text-sm mb-2 flex items-center gap-2">
+                        <Package className="w-4 h-4 text-primary" />
+                        Incluye:
+                      </h4>
+                      <ul className="text-sm text-muted-foreground space-y-1">
+                        {pack.items.map((item, idx) => (
+                          <li key={idx}>• {item}</li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="flex items-center gap-3 mb-4">
+                      <span className="text-2xl font-bold text-primary">
+                        ${pack.price.toLocaleString()}
+                      </span>
+                      <span className="text-muted-foreground line-through">
+                        ${pack.originalPrice.toLocaleString()}
+                      </span>
+                    </div>
+
+                    <Button variant="wild" className="w-full">
+                      Agregar al Carrito
+                    </Button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Displays Section */}
+        <section className="py-20 bg-muted">
+          <div className="container">
+            <div className="text-center mb-12">
+              <span className="inline-block bg-secondary text-secondary-foreground px-4 py-1 text-sm font-bold uppercase tracking-wider transform -skew-x-6 mb-4">
+                <Tag className="inline w-4 h-4 mr-1" />
+                Para Negocios
+              </span>
+              <h2 className="section-title">DISPLAYS MAYORISTA</h2>
+              <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
+                ¿Tienes un gimnasio o tienda? Contáctanos para precios especiales mayoristas.
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-8">
+              {displays.map((display) => (
+                <div key={display.id} className="card-wild group">
+                  <div className="relative aspect-video overflow-hidden bg-muted">
+                    <img
+                      src={display.image}
+                      alt={display.name}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    />
+                    <span className="absolute top-4 right-4 bg-secondary text-secondary-foreground px-3 py-1 text-sm font-bold">
+                      x{display.units} unidades
+                    </span>
+                  </div>
+                  <div className="p-6">
+                    <h3 className="font-heading text-xl tracking-wider mb-2">{display.name}</h3>
+                    <p className="text-muted-foreground text-sm mb-4">{display.description}</p>
+                    
+                    <div className="flex justify-between items-center mb-4 text-sm">
+                      <span className="text-muted-foreground">Precio por unidad:</span>
+                      <span className="font-bold">${display.pricePerUnit.toLocaleString()}</span>
+                    </div>
+
+                    <div className="flex items-center justify-between mb-4">
+                      <span className="text-muted-foreground">Total:</span>
+                      <span className="text-2xl font-bold text-primary">
+                        ${display.totalPrice.toLocaleString()}
+                      </span>
+                    </div>
+
+                    <Button variant="outline" className="w-full">
+                      Consultar Disponibilidad
+                    </Button>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* CTA */}
+            <div className="mt-16 text-center p-12 bg-gradient-to-r from-primary to-secondary">
+              <h3 className="font-heading text-3xl md:text-4xl text-primary-foreground tracking-wider mb-4">
+                ¿NECESITAS CANTIDADES MAYORES?
+              </h3>
+              <p className="text-primary-foreground/80 mb-6 max-w-xl mx-auto">
+                Contacta nuestro equipo de ventas mayoristas para precios especiales y condiciones personalizadas.
+              </p>
+              <Link to="/contacto">
+                <Button variant="accent" size="lg">
+                  Contactar Ventas
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <Footer />
+    </div>
+  );
+};
+
+export default Packs;

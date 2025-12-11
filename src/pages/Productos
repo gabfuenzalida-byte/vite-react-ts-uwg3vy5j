@@ -1,0 +1,455 @@
+import { useState, useMemo } from "react";
+import { useSearchParams } from "react-router-dom";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import ProductCard from "@/components/ProductCard";
+import CatalogProductCard from "@/components/CatalogProductCard";
+import CategoryNav from "@/components/CategoryNav";
+import { products, productLines, categories, getCatalogSections } from "@/data/products";
+import { Button } from "@/components/ui/button";
+import { Slider } from "@/components/ui/slider";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Filter, X, ChevronDown, Grid3X3, LayoutList } from "lucide-react";
+
+// Extract unique flavors from products
+const allFlavors = [...new Set(products.flatMap((p) => p.flavors))].sort();
+
+const Productos = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [showFilters, setShowFilters] = useState(false);
+  const [viewMode, setViewMode] = useState<"catalog" | "grid">("catalog");
+  const [activeLineNav, setActiveLineNav] = useState<string | null>(
+    searchParams.get("linea")?.replace("-", " ") || null
+  );
+  const [priceRange, setPriceRange] = useState([0, 60000]);
+  const [proteinRange, setProteinRange] = useState([0, 30]);
+  const [selectedLines, setSelectedLines] = useState<string[]>(
+    searchParams.get("linea") ? [searchParams.get("linea")!.replace("-", " ")] : []
+  );
+  const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
+  const [selectedFlavors, setSelectedFlavors] = useState<string[]>([]);
+  const [expandedFilters, setExpandedFilters] = useState({
+    lineas: true,
+    categorias: true,
+    sabores: true,
+    precio: true,
+    proteina: false,
+  });
+
+  const catalogSections = useMemo(() => {
+    const sections = getCatalogSections();
+    if (activeLineNav) {
+      return sections.filter((s) => s.line === activeLineNav);
+    }
+    return sections;
+  }, [activeLineNav]);
+
+  const filteredProducts = useMemo(() => {
+    return products.filter((product) => {
+      const matchesLine =
+        selectedLines.length === 0 ||
+        selectedLines.some((line) =>
+          product.line.toLowerCase().includes(line.toLowerCase())
+        );
+      const matchesCategory =
+        selectedCategories.length === 0 ||
+        selectedCategories.includes(product.category);
+      const matchesFlavor =
+        selectedFlavors.length === 0 ||
+        product.flavors.some((flavor) => selectedFlavors.includes(flavor));
+      const matchesPrice =
+        product.price >= priceRange[0] && product.price <= priceRange[1];
+      const matchesProtein =
+        !product.protein ||
+        (product.protein >= proteinRange[0] && product.protein <= proteinRange[1]);
+      const matchesNavLine = !activeLineNav || product.line === activeLineNav;
+      return matchesLine && matchesCategory && matchesFlavor && matchesPrice && matchesProtein && matchesNavLine;
+    });
+  }, [selectedLines, selectedCategories, selectedFlavors, priceRange, proteinRange, activeLineNav]);
+
+  const toggleLine = (line: string) => {
+    setSelectedLines((prev) =>
+      prev.includes(line) ? prev.filter((l) => l !== line) : [...prev, line]
+    );
+  };
+
+  const toggleCategory = (category: string) => {
+    setSelectedCategories((prev) =>
+      prev.includes(category)
+        ? prev.filter((c) => c !== category)
+        : [...prev, category]
+    );
+  };
+
+  const toggleFlavor = (flavor: string) => {
+    setSelectedFlavors((prev) =>
+      prev.includes(flavor)
+        ? prev.filter((f) => f !== flavor)
+        : [...prev, flavor]
+    );
+  };
+
+  const clearFilters = () => {
+    setSelectedLines([]);
+    setSelectedCategories([]);
+    setSelectedFlavors([]);
+    setPriceRange([0, 60000]);
+    setProteinRange([0, 30]);
+    setActiveLineNav(null);
+    setSearchParams({});
+  };
+
+  const hasActiveFilters =
+    selectedLines.length > 0 ||
+    selectedCategories.length > 0 ||
+    selectedFlavors.length > 0 ||
+    priceRange[0] > 0 ||
+    priceRange[1] < 60000;
+
+  const handleLineNavChange = (line: string | null) => {
+    setActiveLineNav(line);
+    if (line) {
+      setSearchParams({ linea: line.replace(" ", "-") });
+    } else {
+      setSearchParams({});
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-background">
+      <Header />
+
+      <main className="pt-[120px]">
+        {/* Hero */}
+        <section className="bg-gradient-to-r from-primary to-secondary py-16">
+          <div className="container text-center">
+            <h1 className="font-heading text-5xl md:text-7xl text-primary-foreground tracking-wider mb-4">
+              NUESTROS PRODUCTOS
+            </h1>
+            <p className="text-primary-foreground/80 text-lg max-w-2xl mx-auto">
+              Descubre nuestra línea completa de nutrición deportiva premium
+            </p>
+          </div>
+        </section>
+
+        {/* Category Navigation */}
+        <CategoryNav activeCategory={activeLineNav} onCategoryChange={handleLineNavChange} />
+
+        <div className="container py-12">
+          {/* View Toggle & Info */}
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+            <div>
+              <p className="text-muted-foreground">
+                {viewMode === "catalog" 
+                  ? `${catalogSections.length} líneas de productos`
+                  : `${filteredProducts.length} productos`
+                }
+              </p>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-sm text-muted-foreground mr-2">Vista:</span>
+              <Button
+                variant={viewMode === "catalog" ? "wild" : "outline"}
+                size="sm"
+                onClick={() => setViewMode("catalog")}
+              >
+                <LayoutList className="w-4 h-4 mr-1" />
+                Catálogo
+              </Button>
+              <Button
+                variant={viewMode === "grid" ? "wild" : "outline"}
+                size="sm"
+                onClick={() => setViewMode("grid")}
+              >
+                <Grid3X3 className="w-4 h-4 mr-1" />
+                Grilla
+              </Button>
+            </div>
+          </div>
+
+          {viewMode === "catalog" ? (
+            /* Catalog View */
+            <div className="space-y-16">
+              {catalogSections.map((section) => (
+                <section key={section.line} id={section.line.replace(" ", "-").toLowerCase()}>
+                  {/* Section Header */}
+                  <div className="mb-8">
+                    <h2 className="font-heading text-4xl md:text-5xl text-primary tracking-wider mb-2">
+                      {section.line.toUpperCase()}
+                    </h2>
+                    <p className="text-muted-foreground text-lg">{section.description}</p>
+                  </div>
+
+                  {/* Subcategories */}
+                  {section.subcategories.map((subcat) => (
+                    <div key={subcat.name} className="mb-12">
+                      <h3 className="font-bold text-xl mb-6 text-foreground border-l-4 border-primary pl-4">
+                        {subcat.name}
+                      </h3>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                        {subcat.products.map((product) => (
+                          <CatalogProductCard key={product.id} product={product} />
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </section>
+              ))}
+            </div>
+          ) : (
+            /* Grid View with Filters */
+            <div className="flex flex-col lg:flex-row gap-8">
+              {/* Filters - Mobile Toggle */}
+              <div className="lg:hidden">
+                <Button
+                  variant="outline"
+                  onClick={() => setShowFilters(!showFilters)}
+                  className="w-full"
+                >
+                  <Filter className="w-4 h-4 mr-2" />
+                  Filtros
+                  {hasActiveFilters && (
+                    <span className="ml-2 w-5 h-5 bg-primary text-primary-foreground rounded-full text-xs flex items-center justify-center">
+                      !
+                    </span>
+                  )}
+                </Button>
+              </div>
+
+              {/* Filters Sidebar */}
+              <aside
+                className={`lg:w-72 flex-shrink-0 ${
+                  showFilters ? "block" : "hidden lg:block"
+                }`}
+              >
+                <div className="bg-card p-6 border border-border sticky top-[180px]">
+                  <div className="flex items-center justify-between mb-6">
+                    <h2 className="font-heading text-2xl tracking-wider">FILTROS</h2>
+                    {hasActiveFilters && (
+                      <button
+                        onClick={clearFilters}
+                        className="text-sm text-primary hover:underline flex items-center gap-1"
+                      >
+                        <X className="w-4 h-4" /> Limpiar
+                      </button>
+                    )}
+                  </div>
+
+                  {/* Lines Filter */}
+                  <div className="mb-6">
+                    <button
+                      onClick={() =>
+                        setExpandedFilters((prev) => ({
+                          ...prev,
+                          lineas: !prev.lineas,
+                        }))
+                      }
+                      className="flex items-center justify-between w-full font-bold mb-3"
+                    >
+                      <span>Líneas</span>
+                      <ChevronDown
+                        className={`w-4 h-4 transition-transform ${
+                          expandedFilters.lineas ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+                    {expandedFilters.lineas && (
+                      <div className="space-y-2">
+                        {productLines.map((line) => (
+                          <label
+                            key={line}
+                            className="flex items-center gap-2 cursor-pointer"
+                          >
+                            <Checkbox
+                              checked={selectedLines.some(
+                                (l) => l.toLowerCase() === line.toLowerCase()
+                              )}
+                              onCheckedChange={() => toggleLine(line)}
+                            />
+                            <span className="text-sm">{line}</span>
+                          </label>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Categories Filter */}
+                  <div className="mb-6">
+                    <button
+                      onClick={() =>
+                        setExpandedFilters((prev) => ({
+                          ...prev,
+                          categorias: !prev.categorias,
+                        }))
+                      }
+                      className="flex items-center justify-between w-full font-bold mb-3"
+                    >
+                      <span>Categorías</span>
+                      <ChevronDown
+                        className={`w-4 h-4 transition-transform ${
+                          expandedFilters.categorias ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+                    {expandedFilters.categorias && (
+                      <div className="space-y-2">
+                        {categories.map((category) => (
+                          <label
+                            key={category}
+                            className="flex items-center gap-2 cursor-pointer"
+                          >
+                            <Checkbox
+                              checked={selectedCategories.includes(category)}
+                              onCheckedChange={() => toggleCategory(category)}
+                            />
+                            <span className="text-sm">{category}</span>
+                          </label>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Flavors Filter */}
+                  <div className="mb-6">
+                    <button
+                      onClick={() =>
+                        setExpandedFilters((prev) => ({
+                          ...prev,
+                          sabores: !prev.sabores,
+                        }))
+                      }
+                      className="flex items-center justify-between w-full font-bold mb-3"
+                    >
+                      <span>Sabores</span>
+                      <ChevronDown
+                        className={`w-4 h-4 transition-transform ${
+                          expandedFilters.sabores ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+                    {expandedFilters.sabores && (
+                      <div className="space-y-2 max-h-48 overflow-y-auto">
+                        {allFlavors.map((flavor) => (
+                          <label
+                            key={flavor}
+                            className="flex items-center gap-2 cursor-pointer"
+                          >
+                            <Checkbox
+                              checked={selectedFlavors.includes(flavor)}
+                              onCheckedChange={() => toggleFlavor(flavor)}
+                            />
+                            <span className="text-sm">{flavor}</span>
+                          </label>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Price Filter */}
+                  <div className="mb-6">
+                    <button
+                      onClick={() =>
+                        setExpandedFilters((prev) => ({
+                          ...prev,
+                          precio: !prev.precio,
+                        }))
+                      }
+                      className="flex items-center justify-between w-full font-bold mb-3"
+                    >
+                      <span>Precio</span>
+                      <ChevronDown
+                        className={`w-4 h-4 transition-transform ${
+                          expandedFilters.precio ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+                    {expandedFilters.precio && (
+                      <div>
+                        <Slider
+                          value={priceRange}
+                          onValueChange={setPriceRange}
+                          max={60000}
+                          step={1000}
+                          className="mb-4"
+                        />
+                        <div className="flex justify-between text-sm text-muted-foreground">
+                          <span>${priceRange[0].toLocaleString()}</span>
+                          <span>{priceRange[1] >= 60000 ? "+$60.000" : `$${priceRange[1].toLocaleString()}`}</span>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Protein Filter */}
+                  <div className="mb-6">
+                    <button
+                      onClick={() =>
+                        setExpandedFilters((prev) => ({
+                          ...prev,
+                          proteina: !prev.proteina,
+                        }))
+                      }
+                      className="flex items-center justify-between w-full font-bold mb-3"
+                    >
+                      <span>Proteína (g)</span>
+                      <ChevronDown
+                        className={`w-4 h-4 transition-transform ${
+                          expandedFilters.proteina ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+                    {expandedFilters.proteina && (
+                      <div>
+                        <Slider
+                          value={proteinRange}
+                          onValueChange={setProteinRange}
+                          max={30}
+                          step={5}
+                          className="mb-4"
+                        />
+                        <div className="flex justify-between text-sm text-muted-foreground">
+                          <span>{proteinRange[0]}g</span>
+                          <span>{proteinRange[1] >= 30 ? "+30g" : `${proteinRange[1]}g`}</span>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </aside>
+
+              {/* Products Grid */}
+              <div className="flex-1">
+                <div className="flex justify-between items-center mb-6">
+                  <p className="text-muted-foreground">
+                    {filteredProducts.length} productos
+                  </p>
+                </div>
+
+                {filteredProducts.length === 0 ? (
+                  <div className="text-center py-20">
+                    <p className="text-xl text-muted-foreground mb-4">
+                      No se encontraron productos con los filtros seleccionados
+                    </p>
+                    <Button variant="outline" onClick={clearFilters}>
+                      Limpiar filtros
+                    </Button>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+                    {filteredProducts.map((product) => (
+                      <ProductCard key={product.id} {...product} />
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+      </main>
+
+      <Footer />
+    </div>
+  );
+};
+
+export default Productos;

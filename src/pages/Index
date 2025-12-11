@@ -1,0 +1,244 @@
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import HeroCarousel from "@/components/HeroCarousel";
+import ProductCard from "@/components/ProductCard";
+import CategoryCard from "@/components/CategoryCard";
+import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { products } from "@/data/products";
+import { useRef } from "react";
+
+import productBar1 from "@/assets/product-bar-1.jpg";
+import productShake1 from "@/assets/product-shake-1.jpg";
+import productSupplement1 from "@/assets/product-supplement-1.jpg";
+import athlete1 from "@/assets/athlete-1.jpg";
+
+const categories = [
+  {
+    name: "WILD PROTEIN",
+    description: "Barras de proteína premium con hasta 40g de proteína.",
+    image: productBar1,
+    href: "/productos?linea=wild-protein",
+  },
+  {
+    name: "WILD FIT",
+    description: "Proteína whey de alta calidad para tus entrenamientos.",
+    image: productSupplement1,
+    href: "/productos?linea=wild-fit",
+  },
+  {
+    name: "WILD SHAKE",
+    description: "Shakes proteicos listos para tomar.",
+    image: productShake1,
+    href: "/productos?linea=wild-shake",
+  },
+  {
+    name: "WILD SOUL",
+    description: "Pre-workout y suplementos para máximo rendimiento.",
+    image: productSupplement1,
+    href: "/productos?linea=wild-soul",
+  },
+];
+
+interface ProductCarouselProps {
+  title: string;
+  subtitle: string;
+  products: typeof products;
+  viewAllLink?: string;
+}
+
+const ProductCarousel = ({ title, subtitle, products, viewAllLink }: ProductCarouselProps) => {
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  const scroll = (direction: "left" | "right") => {
+    if (scrollRef.current) {
+      const scrollAmount = 320;
+      scrollRef.current.scrollBy({
+        left: direction === "left" ? -scrollAmount : scrollAmount,
+        behavior: "smooth",
+      });
+    }
+  };
+
+  return (
+    <div className="mb-16">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8">
+        <div>
+          <span className="inline-block bg-primary text-primary-foreground px-4 py-1 text-sm font-bold uppercase tracking-wider transform -skew-x-6 mb-4">
+            {subtitle}
+          </span>
+          <h2 className="section-title">{title}</h2>
+        </div>
+        <div className="flex items-center gap-4 mt-4 md:mt-0">
+          <button
+            onClick={() => scroll("left")}
+            className="w-12 h-12 bg-muted hover:bg-primary hover:text-primary-foreground transition-colors flex items-center justify-center"
+            aria-label="Anterior"
+          >
+            <ChevronLeft className="w-6 h-6" />
+          </button>
+          <button
+            onClick={() => scroll("right")}
+            className="w-12 h-12 bg-muted hover:bg-primary hover:text-primary-foreground transition-colors flex items-center justify-center"
+            aria-label="Siguiente"
+          >
+            <ChevronRight className="w-6 h-6" />
+          </button>
+          {viewAllLink && (
+            <Link to={viewAllLink}>
+              <Button variant="outline">
+                Ver Todos
+                <ArrowRight className="w-4 h-4 ml-2" />
+              </Button>
+            </Link>
+          )}
+        </div>
+      </div>
+      <div
+        ref={scrollRef}
+        className="flex gap-6 overflow-x-auto scrollbar-hide pb-4 -mx-4 px-4"
+        style={{ scrollSnapType: "x mandatory" }}
+      >
+        {products.map((product) => (
+          <div
+            key={product.id}
+            className="flex-shrink-0 w-[280px] sm:w-[300px]"
+            style={{ scrollSnapAlign: "start" }}
+          >
+            <ProductCard {...product} />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+const Index = () => {
+  const proteinProducts = products.filter((p) => p.line.includes("Protein"));
+  const shakeProducts = products.filter((p) => p.line.includes("Shake") || p.line.includes("Coffee"));
+  const supplementProducts = products.filter((p) => p.category === "Suplementos" || p.category === "Snacks");
+
+  return (
+    <div className="min-h-screen bg-background">
+      <Header />
+      
+      <main className="pt-[120px]">
+        {/* Hero Carousel */}
+        <HeroCarousel />
+
+        {/* Categories Section */}
+        <section className="py-20 bg-background">
+          <div className="container">
+            <div className="text-center mb-12">
+              <span className="inline-block bg-primary text-primary-foreground px-4 py-1 text-sm font-bold uppercase tracking-wider transform -skew-x-6 mb-4">
+                Nuestras Líneas
+              </span>
+              <h2 className="section-title gradient-text">EXPLORA NUESTROS PRODUCTOS</h2>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {categories.map((category) => (
+                <CategoryCard key={category.name} {...category} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Product Carousels */}
+        <section className="py-20 bg-muted relative overflow-hidden">
+          {/* Decorative elements */}
+          <div className="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 left-0 w-64 h-64 bg-secondary/10 rounded-full blur-3xl" />
+          
+          <div className="container relative">
+            <ProductCarousel
+              title="BARRAS DE PROTEÍNA"
+              subtitle="Lo Más Vendido"
+              products={proteinProducts}
+              viewAllLink="/productos?categoria=Barras"
+            />
+
+            <ProductCarousel
+              title="BEBIDAS & SHAKES"
+              subtitle="Refréscate"
+              products={shakeProducts}
+              viewAllLink="/productos?categoria=Bebidas"
+            />
+
+            <ProductCarousel
+              title="SUPLEMENTOS & SNACKS"
+              subtitle="Complementa tu día"
+              products={supplementProducts}
+              viewAllLink="/productos?categoria=Suplementos"
+            />
+          </div>
+        </section>
+
+        {/* CTA Section */}
+        <section className="py-20 relative overflow-hidden">
+          <div className="absolute inset-0">
+            <img
+              src={athlete1}
+              alt="Atleta entrenando"
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-foreground via-foreground/80 to-foreground/40" />
+          </div>
+          <div className="container relative">
+            <div className="max-w-2xl">
+              <span className="inline-block bg-accent text-accent-foreground px-4 py-1 text-sm font-bold uppercase tracking-wider transform -skew-x-6 mb-4">
+                Únete a la Comunidad Wild
+              </span>
+              <h2 className="font-heading text-5xl md:text-7xl text-background tracking-wider mb-6">
+                ENTRENA DURO.<br />COME WILD.
+              </h2>
+              <p className="text-background/80 text-lg mb-8">
+                Suscríbete a nuestro newsletter y obtén un 15% de descuento en tu primera compra, 
+                además de consejos de nutrición y entrenamiento exclusivos.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <input
+                  type="email"
+                  placeholder="Tu email"
+                  className="flex-1 px-6 py-4 bg-background/10 backdrop-blur-sm border border-background/30 text-background placeholder:text-background/50 focus:outline-none focus:border-primary"
+                />
+                <Button variant="wild" size="lg">
+                  Suscribirse
+                </Button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* More Categories */}
+        <section className="py-20 bg-background">
+          <div className="container">
+            <div className="text-center mb-12">
+              <span className="inline-block bg-secondary text-secondary-foreground px-4 py-1 text-sm font-bold uppercase tracking-wider transform -skew-x-6 mb-4">
+                Más Opciones
+              </span>
+              <h2 className="section-title">MÁS LÍNEAS WILD</h2>
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+              {["Wild Coffee", "Wild Crunch", "Wild Cookies", "Wild Core", "Wild Protein Pro"].map((line) => (
+                <Link
+                  key={line}
+                  to={`/productos?linea=${line.toLowerCase().replace(" ", "-")}`}
+                  className="group p-6 bg-muted text-center hover:bg-primary transition-colors duration-300"
+                >
+                  <h3 className="font-heading text-xl md:text-2xl tracking-wider text-foreground group-hover:text-primary-foreground transition-colors">
+                    {line.toUpperCase()}
+                  </h3>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <Footer />
+    </div>
+  );
+};
+
+export default Index;
